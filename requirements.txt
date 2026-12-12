@@ -1,0 +1,5 @@
+cvxpy>=1.5
+clarabel
+numpy
+pandas
+matplotlib
