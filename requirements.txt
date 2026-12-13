@@ -3,3 +3,4 @@ clarabel
 numpy
 pandas
 matplotlib
+yfinance

@@ -1,2 +1,4 @@
 results/
 figures/
+data/
+__pycache__/
