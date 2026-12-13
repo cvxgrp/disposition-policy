@@ -44,11 +44,23 @@ python figure2_distribution.py
 Figures are saved as PDF in `figures/`. If a figure script finds no saved simulation results, it
 runs the simulation itself first.
 
+Figure 7 has its own simulations, on historical prices, run with
+
+```bash
+python real_data.py
+```
+
+The daily prices are downloaded from Yahoo Finance with [yfinance](https://github.com/ranaroussi/yfinance)
+on the first run and cached in `data/`. Yahoo occasionally revises its historical data, so the results
+can differ slightly from those in the paper.
+
 ## Code
 
 - `disposition.py`: the problem data, the price model, the MPC planning problem (as in figure 8 of
   the paper), the MPC policy, and the simple policies.
 - `simulate.py`: the closed-loop simulations on synthetic prices.
+- `real_data.py`: the historical prices, the volatility estimates, and the closed-loop simulations on
+  historical prices.
 
 ## Citation
 

@@ -22,13 +22,14 @@ import disposition as dp
 _problem = None
 
 
-def _run_mpc(args):
-    """Worker: one MPC simulation. Each process compiles the planning problem once."""
+def run_mpc_job(args):
+    """Worker: one MPC simulation, for the job (p, gamma, c, sigma), with sigma the volatility used by
+    the controller (a scalar, or one estimate per period). Each process compiles the planning problem once."""
     global _problem
     if _problem is None:
         _problem = dp.planning_problem()
-    p, gamma, c = args
-    return dp.run_mpc(_problem, p, gamma, c)
+    p, gamma, c, sigma = args
+    return dp.run_mpc(_problem, p, gamma, c, sigma=sigma)
 
 
 def result_file(blackout):
@@ -39,14 +40,14 @@ def simulate(blackout, workers=None):
     """Run all policies on the synthetic price paths and save the results."""
     c = dp.sales_limit(blackout)
     prices = dp.simulate_prices(dp.N_SIMS)
-    jobs = [(p, gamma, c) for gamma in dp.GAMMAS for p in prices]
+    jobs = [(p, gamma, c, dp.SIGMA) for gamma in dp.GAMMAS for p in prices]
 
     start = time.time()
     print(f"simulating MPC, {'with' if blackout else 'without'} blackouts: "
           f"{len(dp.GAMMAS)} values of gamma x {dp.N_SIMS} price paths")
     sales = np.empty((len(dp.GAMMAS), dp.N_SIMS, dp.T, dp.T))
     with ProcessPoolExecutor(workers) as pool:
-        for k, S in enumerate(pool.map(_run_mpc, jobs, chunksize=10)):
+        for k, S in enumerate(pool.map(run_mpc_job, jobs, chunksize=10)):
             sales[divmod(k, dp.N_SIMS)] = S
             if (k + 1) % dp.N_SIMS == 0:
                 print(f"  gamma = {dp.GAMMAS[k // dp.N_SIMS]:g} done ({time.time() - start:.0f} s)")
