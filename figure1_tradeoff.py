@@ -10,11 +10,8 @@ INK, MUTED = "#1f1f1e", "#8a8985"
 
 
 def draw_tradeoff(ax, ep, labeled=dp.GAMMAS, name_offset=(8, 0), name_va="center"):
-    """Draw the mean of the normalized EP against its standard deviation on ax: the MPC policies as a
-    curve, with the gammas in labeled marked, and the simple policies as squares, with their names
-    placed at name_offset. ep is keyed by gamma and by the name of a simple policy. Returns the
-    standard deviations and means of the MPC policies (indexed like GAMMAS), and the (standard
-    deviation, mean) of each simple policy."""
+    """Draw the mean of the normalized EP against its standard deviation: the MPC policies as a curve,
+    the simple policies as squares. Returns the plotted points."""
     std = np.array([ep[gamma].std() for gamma in dp.GAMMAS])
     mean = np.array([ep[gamma].mean() for gamma in dp.GAMMAS])
     simple = {name: (ep[name].std(), ep[name].mean()) for name in dp.SIMPLE_POLICIES}

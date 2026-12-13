@@ -1,14 +1,10 @@
 """Closed-loop simulations on historical prices, for figure 7.
 
-The price paths are sliding windows of T months of the monthly prices of each stock in TICKERS, with a
-new window starting every STEP months from FIRST, rescaled to start at P_1. The MPC policy uses the
-price model of the synthetic experiment, with the volatility re-estimated every month from past daily
-returns and the same mean log return MU. Sales are subject to blackouts. Simulates the MPC policy for
-every gamma and the four simple policies on every window, and saves the results to
+Simulates the MPC policy for every gamma and the four simple policies, with blackouts, on sliding
+windows of T months of the prices of each stock in TICKERS. The results are saved to
 results/real_data.npz, which figure7_real_data.py loads (or creates, by calling this module, if it
-does not exist yet).
-
-The daily prices are downloaded from Yahoo Finance on the first run and cached in data/.
+does not exist yet). The daily prices are downloaded from Yahoo Finance on the first run and cached
+in data/.
 
     python real_data.py              # all stocks
     python real_data.py --workers 4  # number of processes (default: all cores)
